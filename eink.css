@@ -1,0 +1,148 @@
+/* StriveToStride E-ink mode (Settings -> Theme color -> E-ink)
+   Pure black on white, no gradients/shadows/blur/animation, larger type, and no scrolling:
+   each screen is split into pages that you turn with the Prev/Next bar (or swipe / page keys). */
+
+html[data-palette="eink"] {
+  color-scheme: light;
+  --eink-pad: 1.25rem; --eink-nav-h: 4.75rem; --eink-pager-h: 3.5rem;
+  --bg:#fff; --page-gradient:none; --card:#fff; --card-2:#fff; --input:#fff;
+  --fg:#000; --muted:#222; --line:#000;
+  --accent:#000; --accent-strong:#000; --accent-2:#000; --accent-glow:transparent; --bad:#000;
+  --budget-accent:#000; --budget-wash:transparent; --budget-summary-bg:#fff; --budget-summary-line:#000; --spending-color:#000; --spending-category-accent:#000;
+  --task-accent:#000; --task-wash:transparent; --goal-accent:#000; --goal-wash:transparent;
+  --points-color:#000; --points-wash:transparent; --points-summary-bg:#fff; --points-summary-line:#000;
+  --placeholder:#444; --check-border:#000; --check-mark:#fff;
+  --nav-bg:#fff; --nav-border:#000; --shadow:none;
+  --nav-on-bg:#000; --nav-on-fg:#fff; --nav-active-border:#000; --nav-active-shadow:none;
+  --nav-sheen:none; --nav-filter:none; --nav-label-top:#000; --nav-label-bottom:#000;
+  font-size: max(20px, 2.3vmin);
+}
+
+/* No motion, depth, or decoration anywhere. */
+html[data-palette="eink"] *, html[data-palette="eink"] *::before, html[data-palette="eink"] *::after {
+  animation:none !important; transition:none !important; scroll-behavior:auto !important;
+  box-shadow:none !important; text-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  background-image:none !important;
+}
+html[data-palette="eink"], html[data-palette="eink"] body { background:#fff !important; color:#000; }
+html[data-palette="eink"] body { font-size:1rem; line-height:1.45; font-weight:500; }
+html[data-palette="eink"] input, html[data-palette="eink"] textarea, html[data-palette="eink"] select { font-size:1rem; }
+
+/* Gradient-clipped text would turn invisible without its gradient. */
+html[data-palette="eink"] .view-heading h1, html[data-palette="eink"] #login > h1,
+html[data-palette="eink"] .module-screen-header h1, html[data-palette="eink"] nav button span,
+html[data-palette="eink"] nav button.active span {
+  -webkit-text-fill-color:currentColor !important; color:inherit; background-color:transparent !important;
+  -webkit-background-clip:border-box; background-clip:border-box;
+}
+html[data-palette="eink"] .view-heading h1 { font-size:2.2rem; }
+html[data-palette="eink"] .eyebrow { color:#000; }
+html[data-palette="eink"] a { color:#000; text-decoration:underline; }
+html[data-palette="eink"] .msg { font-weight:700; }
+
+/* Controls: heavy outlines, big targets, inverted when selected. */
+html[data-palette="eink"] button, html[data-palette="eink"] input:not([type=checkbox]),
+html[data-palette="eink"] select, html[data-palette="eink"] textarea {
+  background:#fff; color:#000; border:2px solid #000; border-radius:.35rem; min-height:3rem;
+}
+html[data-palette="eink"] button:active:not(:disabled) { transform:none; background:#000; color:#fff; }
+html[data-palette="eink"] button.primary, html[data-palette="eink"] .seg button.on,
+html[data-palette="eink"] .chip.sel, html[data-palette="eink"] .danger-button { background:#000; color:#fff; border-color:#000; }
+html[data-palette="eink"] button.link, html[data-palette="eink"] button.del { border:0; background:none; text-decoration:underline; }
+html[data-palette="eink"] button.plus { border:2px dashed #000; }
+html[data-palette="eink"] .seg, html[data-palette="eink"] .chip, html[data-palette="eink"] .summary-chip { border:2px solid #000; background:#fff; color:#000; border-radius:.35rem; }
+html[data-palette="eink"] .seg button { border:0; }
+html[data-palette="eink"] :focus-visible, html[data-palette="eink"] input:focus, html[data-palette="eink"] select:focus,
+html[data-palette="eink"] textarea:focus { outline:3px solid #000; outline-offset:2px; border-color:#000; }
+html[data-palette="eink"] input[type=checkbox] { width:2rem; height:2rem; border:2px solid #000; border-radius:.3rem; background:#fff; }
+html[data-palette="eink"] input[type=checkbox]:checked { background:#000; }
+html[data-palette="eink"] input[type=checkbox]:checked::after { width:.5rem; height:1rem; border-width:0 3px 3px 0; }
+html[data-palette="eink"] .ios-switch { background:#fff; border:2px solid #000; }
+html[data-palette="eink"] .ios-switch[aria-checked="true"] { background:#000; }
+html[data-palette="eink"] .ios-switch-knob { background:#fff; border:2px solid #000; }
+
+/* Cards and modules: outlines instead of tints. */
+html[data-palette="eink"] .card, html[data-palette="eink"] .datenav, html[data-palette="eink"] .module-detail-card,
+html[data-palette="eink"] .data-chart-card, html[data-palette="eink"] .data-period-card,
+html[data-palette="eink"] .week-progress, html[data-palette="eink"] .danger-zone {
+  background:#fff; border:2px solid #000; border-radius:.35rem;
+}
+html[data-palette="eink"] .module-card { background:#fff; border:2px solid #000; border-inline-start:8px solid #000; border-radius:.35rem; min-height:0 !important; }
+html[data-palette="eink"] .module-card-top strong, html[data-palette="eink"] .module-arrow { color:#000; }
+html[data-palette="eink"] .module-grid, html[data-palette="eink"] .settings-modules {
+  grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)) !important;
+}
+html[data-palette="eink"] .data-charts { display:block !important; max-width:none !important; }
+html[data-palette="eink"] #content > .view-heading { grid-template-columns:1fr !important; }
+html[data-palette="eink"] .module-screen-header { border-bottom:2px solid #000; padding-bottom:.6rem; }
+html[data-palette="eink"] .list li, html[data-palette="eink"] .pie-legend li { border-color:#000; border-radius:0; }
+html[data-palette="eink"] .task-row { border-radius:0; }
+html[data-palette="eink"] .task-row.done .title { text-decoration:line-through; color:#222; }
+
+/* Progress bars: solid black fill in an outlined track. */
+html[data-palette="eink"] progress { height:1.1rem; border:2px solid #000; border-radius:0; background:#fff; }
+html[data-palette="eink"] progress::-webkit-progress-bar { background:#fff; border-radius:0; }
+html[data-palette="eink"] progress::-webkit-progress-value { background-color:#000 !important; border-radius:0; }
+html[data-palette="eink"] progress::-moz-progress-bar { background-color:#000 !important; border-radius:0; }
+
+/* ---------- Paged, non-scrolling layout (signed-in screens only) ---------- */
+html[data-palette="eink"], html[data-palette="eink"] body.app-active { height:100%; overflow:hidden; }
+html[data-palette="eink"] body.app-active { padding:0; }
+html[data-palette="eink"] body.app-active main {
+  position:fixed; top:0; left:0; right:0; bottom:calc(var(--eink-nav-h) + var(--eink-pager-h));
+  width:auto; max-width:none; margin:0; overflow:hidden; padding:var(--eink-pad);
+}
+html[data-palette="eink"] body.app-active.module-open main { bottom:var(--eink-pager-h); }
+html[data-palette="eink"] body.app-active #app { height:100%; }   /* gives #content a definite height so it can form columns */
+html[data-palette="eink"] body.app-active #content {
+  height:100%; width:100%; max-width:none; margin:0;
+  column-width:calc(100vw - 2 * var(--eink-pad)); column-gap:calc(2 * var(--eink-pad)); column-fill:auto;
+  transform:translateX(calc(var(--eink-page, 0) * -100vw));
+}
+/* Keep small items whole, but let long cards flow onto the next page (never clip them). */
+html[data-palette="eink"] #content .module-card, html[data-palette="eink"] #content li,
+html[data-palette="eink"] #content .datenav, html[data-palette="eink"] #content .summary-chip,
+html[data-palette="eink"] #content .goal-progress-row, html[data-palette="eink"] #content .view-heading,
+html[data-palette="eink"] #content .module-screen-header { break-inside:avoid; page-break-inside:avoid; }
+html[data-palette="eink"] #content .card, html[data-palette="eink"] #content .module-detail-card,
+html[data-palette="eink"] #content .data-chart-card, html[data-palette="eink"] #content .data-period-card {
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;   /* draw the outline on every page the card spans */
+}
+html[data-palette="eink"] #content h1, html[data-palette="eink"] #content h2, html[data-palette="eink"] #content h3 { break-after:avoid; }
+
+/* Module detail screens flow through the same pages instead of being a scrolling overlay. */
+html[data-palette="eink"] .module-screen {
+  position:static; inset:auto; z-index:auto; overflow:visible; padding:0; border:0; background:none;
+}
+html[data-palette="eink"] .module-screen > * { max-width:none; width:100%; margin-left:0; margin-right:0; }
+
+/* Bottom navigation bar. */
+html[data-palette="eink"] body.app-active nav {
+  position:fixed; left:0; right:0; top:auto; bottom:0; width:auto; max-width:none; transform:none;
+  height:var(--eink-nav-h); flex-direction:row; align-items:stretch; justify-content:stretch; gap:0; padding:0;
+  border:0; border-top:3px solid #000; border-radius:0; background:#fff; overflow:visible;
+}
+html[data-palette="eink"] nav::before, html[data-palette="eink"] nav button::before { display:none !important; }
+html[data-palette="eink"] body.app-active nav .nav-brand { display:none; }
+html[data-palette="eink"] body.app-active nav button {
+  flex:1; flex-direction:row; justify-content:center; align-items:center; gap:.6rem; min-height:0; padding:0;
+  border:0; border-left:2px solid #000; border-radius:0; background:#fff; color:#000; font-size:1.05rem; font-weight:700;
+}
+html[data-palette="eink"] body.app-active nav .nav-brand + button { border-left:0; }
+html[data-palette="eink"] body.app-active nav button.active { background:#000; color:#fff; }
+html[data-palette="eink"] body.app-active nav svg { width:1.6rem; height:1.6rem; }
+
+/* Page-turn bar (created by eink.js). */
+#eink-pager { display:none; }
+html[data-palette="eink"] body.app-active #eink-pager {
+  display:flex; align-items:stretch; position:fixed; left:0; right:0; bottom:var(--eink-nav-h); height:var(--eink-pager-h);
+  border-top:2px solid #000; background:#fff; z-index:20;
+}
+html[data-palette="eink"] body.app-active.module-open #eink-pager { bottom:0; }
+html[data-palette="eink"] #eink-pager button { flex:1; min-height:0; border:0; border-radius:0; font-size:1.1rem; font-weight:700; }
+html[data-palette="eink"] #eink-pager button + button, html[data-palette="eink"] #eink-pager .eink-count { border-left:2px solid #000; }
+html[data-palette="eink"] #eink-pager button:disabled { color:#777; }
+html[data-palette="eink"] #eink-pager .eink-count { flex:1.2; display:flex; align-items:center; justify-content:center; font-weight:700; }
+html[data-palette="eink"] #toast { bottom:calc(var(--eink-nav-h) + var(--eink-pager-h) + 1rem); border:2px solid #000; background:#fff; color:#000; border-radius:.35rem; }
+html[data-palette="eink"] body.module-open #toast { bottom:calc(var(--eink-pager-h) + 1rem); }

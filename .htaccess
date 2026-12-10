@@ -1,0 +1,27 @@
+# Block direct public access to SQL migrations, internal docs, and CLI/maintenance scripts.
+<FilesMatch "\.(sql|md|txt|lock)$|^(migrate|maintenance|export)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Compression for text assets. The host's server may already enable one of these.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Only immutable-cache assets whose URL includes the filemtime version query.
+<IfModule mod_setenvif.c>
+  SetEnvIfExpr "%{REQUEST_URI} =~ m#\.(css|js|woff2?)$# && %{QUERY_STRING} =~ m#(^|&)v=[0-9]+(&|$)#" sts_versioned_asset
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=sts_versioned_asset
+  Header merge Vary Accept-Encoding
+</IfModule>

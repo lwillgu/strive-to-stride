@@ -1,0 +1,12 @@
+{
+  "name": "Strive",
+  "short_name": "Strive",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#B9F0E8",
+  "theme_color": "#B9F0E8",
+  "icons": [
+    { "src": "/strivetostride.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
